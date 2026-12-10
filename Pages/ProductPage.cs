@@ -26,6 +26,38 @@ public class ProductPage : StorePage
 
     public async Task<string> PriceAsync() => (await Price.InnerTextAsync()).Trim();
 
+    /// <summary>Adds the product to the comparison; the store confirms with an AJAX alert.</summary>
+    public async Task<ProductPage> AddToCompareAsync()
+    {
+        await Page.Locator("button[onclick^='compare.add']").First.ClickAsync(); // the related-products strip repeats the button
+        await SuccessAlert.WaitForAsync();
+        return this;
+    }
+
+    /// <summary>Switches the store currency (EUR, GBP, USD) through the header dropdown; the page reloads with converted prices.</summary>
+    public async Task<ProductPage> SwitchCurrencyAsync(string code)
+    {
+        await Page.Locator("#form-currency .dropdown-toggle").ClickAsync();
+        await Page.RunAndWaitForNavigationAsync(() => Page.Locator($"#form-currency button[name='{code}']").ClickAsync());
+        return await WaitForLoadAsync();
+    }
+
+    /// <summary>Submits the review form on the Reviews tab; a rating of 0 leaves the stars unselected. Returns the store's reply.</summary>
+    public async Task<string> WriteReviewAsync(string name, int rating, string text)
+    {
+        await Page.Locator("a[href='#tab-review']").ClickAsync();
+        await Page.Locator("#input-name").FillAsync(name);
+        await Page.Locator("#input-review").FillAsync(text);
+        if (rating > 0)
+        {
+            await Page.Locator($"input[name='rating'][value='{rating}']").CheckAsync(new() { Force = true });
+        }
+        await Page.Locator("#button-review").ClickAsync();
+        var alert = Page.Locator("#tab-review .alert, #form-review ~ .alert").First;
+        await alert.WaitForAsync();
+        return (await alert.InnerTextAsync()).Replace("×", "").Trim();
+    }
+
     /// <summary>Adds one unit; the store confirms with an AJAX alert and updates the header cart total.</summary>
     public async Task<ProductPage> AddToCartAsync()
     {

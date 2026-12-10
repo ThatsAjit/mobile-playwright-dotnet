@@ -140,16 +140,16 @@ namespace MobileStoreTests.Features
 #line 15
     await testRunner.WhenAsync("I open the menu", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-                global::Reqnroll.Table table2 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table3 = new global::Reqnroll.Table(new string[] {
                             "Desktops"});
-                table2.AddRow(new string[] {
+                table3.AddRow(new string[] {
                             "Laptops & Notebooks"});
-                table2.AddRow(new string[] {
+                table3.AddRow(new string[] {
                             "Phones & PDAs"});
-                table2.AddRow(new string[] {
+                table3.AddRow(new string[] {
                             "Cameras"});
 #line 16
-    await testRunner.ThenAsync("the category menu lists:", ((string)(null)), table2, "Then ");
+    await testRunner.ThenAsync("the category menu lists:", ((string)(null)), table3, "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -184,14 +184,14 @@ namespace MobileStoreTests.Features
 #line 26
     await testRunner.ThenAsync("the category page heading is \"Phones & PDAs\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-                global::Reqnroll.Table table3 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table4 = new global::Reqnroll.Table(new string[] {
                             "HTC Touch HD"});
-                table3.AddRow(new string[] {
+                table4.AddRow(new string[] {
                             "iPhone"});
-                table3.AddRow(new string[] {
+                table4.AddRow(new string[] {
                             "Palm Treo Pro"});
 #line 27
-    await testRunner.AndAsync("the products listed are:", ((string)(null)), table3, "And ");
+    await testRunner.AndAsync("the products listed are:", ((string)(null)), table4, "And ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

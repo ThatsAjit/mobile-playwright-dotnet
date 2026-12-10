@@ -23,7 +23,7 @@ Notes:
 - The demo is a shared store: registration uses a unique e-mail per run, and the suite never relies
   on a wrong-password login because the demo locks accounts after repeated failures.
 
-## Features and scenarios (11)
+## Features and scenarios (16)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -38,6 +38,11 @@ Notes:
 | product | Removing the item empties the cart |
 | account (`@account`) | Registering a new account, logging out and logging back in |
 | account | Registration requires the mandatory fields and the privacy policy |
+| compare (`@compare`) | Adding a phone to the comparison shows a success message |
+| compare | Two phones are compared side by side with their prices |
+| compare | Switching the currency to Euro converts the price and the cart total |
+| compare | A review needs a rating |
+| compare | A review needs at least 25 characters |
 
 ## Running
 
@@ -84,11 +89,11 @@ MobileStoreTests.csproj
 appsettings.json
 reqnroll.json
 GlobalUsings.cs
-Features/                  navigation, search, product, account
-Steps/                     NavigationSteps, CartSteps, AccountSteps
+Features/                  navigation, search, product, account, compare
+Steps/                     NavigationSteps, CartSteps, AccountSteps, CompareSteps
 Support/Hooks.cs           browser per run, device-emulating context per scenario, trace + screenshot on failure
 Support/ScenarioState.cs   state shared between steps
 Support/TestConfig.cs      settings with env overrides
 Pages/                     BasePage, StorePage (responsive header), CategoryPage, SearchPage,
-                           ProductPage, CartPage, AccountPages
+                           ProductPage, CartPage, ComparePage, AccountPages
 ```

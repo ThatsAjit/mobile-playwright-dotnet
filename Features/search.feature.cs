@@ -110,10 +110,10 @@ namespace MobileStoreTests.Features
 #line 10
     await testRunner.ThenAsync("the search heading is \"Search - iPhone\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-                global::Reqnroll.Table table4 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table5 = new global::Reqnroll.Table(new string[] {
                             "iPhone"});
 #line 11
-    await testRunner.AndAsync("the products listed are:", ((string)(null)), table4, "And ");
+    await testRunner.AndAsync("the products listed are:", ((string)(null)), table5, "And ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
